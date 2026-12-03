@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nadia's Feijoada – Marmitas de Feijoada</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">🍲</span>
+        <span>Nadia's<span> Feijoada</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Nossa Receita</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Alternar entre modo claro e modo escuro"
+          title="Alternar tema"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="themeLabel">Modo escuro</span>
+        </button>
+
+        <button
+          type="button"
+          class="login-btn"
+          id="openLoginBtn"
+          aria-label="Abrir aba de entrar"
+        >
+          <span aria-hidden="true">👤</span>
+          <span>Entrar</span>
+        </button>
+
+        <button
+          type="button"
+          class="login-btn register-nav-btn"
+          id="openRegisterBtn"
+          aria-label="Abrir aba de criar conta"
+        >
+          <span>Criar conta</span>
+        </button>
+
+        <button
+          type="button"
+          class="login-btn logged-in"
+          id="openAccountBtn"
+          aria-label="Abrir minha conta"
+          hidden
+        >
+          <span aria-hidden="true">👤</span>
+          <span id="accountBtnText">Minha conta</span>
+        </button>
+
+        <button
+          type="button"
+          class="cart-btn"
+          id="openCartBtn"
+          aria-label="Abrir sacola de pedidos"
+        >
+          <span>🛒 Sacola</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AVISO DE PEDIDO CANCELADO NA TELA DO CLIENTE -->
+  <div class="order-alert-banner" id="orderAlertBanner" role="alert" hidden>
+    <div class="container order-alert-inner">
+      <div class="order-alert-text">
+        <strong>❌ Seu pedido foi cancelado!</strong>
+        <span id="orderAlertDetails"></span>
+      </div>
+      <button type="button" class="order-alert-close" id="dismissOrderAlert" aria-label="Fechar aviso">
+        Fechar ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="pill-tag">🔥 Feijoada feita todo dia no caldeirão</span>
+        <h1>Marmita de feijoada <em>quentinha</em>, do jeito que tem que ser.</h1>
+        <p>
+          Feijão preto selecionado, carnes nobres dessalgadas no ponto certo e todos os acompanhamentos fresquinhos em embalagem térmica lacrada.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#cardapio" class="btn btn-primary">Pedir minha marmita</a>
+          <a href="#sobre" class="btn btn-secondary">Conheça nossa receita</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>35–45 min</strong>
+            <span>Entrega média quentinha</span>
+          </div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Embalagem térmica</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustração SVG da Panela/Marmita -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="bowl-card">
+          <div class="steam">
+            <span></span><span></span><span></span>
+          </div>
+          <svg class="feijoada-svg" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sombra -->
+            <ellipse cx="150" cy="232" rx="108" ry="16" fill="currentColor" opacity="0.12"/>
+            <!-- Alças da panela -->
+            <path d="M40 130C22 130 18 148 36 154L52 158" stroke="#D97706" stroke-width="10" stroke-linecap="round"/>
+            <path d="M260 130C278 130 282 148 264 154L248 158" stroke="#D97706" stroke-width="10" stroke-linecap="round"/>
+            <!-- Corpo da panela de barro/ferro -->
+            <path d="M44 126C44 188 84 224 150 224C216 224 256 188 256 126H44Z" fill="#292524"/>
+            <path d="M52 138C58 186 92 214 150 214C208 214 242 186 248 138" stroke="#44403C" stroke-width="4" stroke-linecap="round"/>
+            <!-- Borda -->
+            <ellipse cx="150" cy="126" rx="106" ry="30" fill="#44403C"/>
+            <!-- Caldo da feijoada -->
+            <ellipse cx="150" cy="128" rx="94" ry="24" fill="#1C1411"/>
+            <!-- Feijões e carnes -->
+            <ellipse cx="110" cy="126" rx="14" ry="8" fill="#573422"/>
+            <ellipse cx="145" cy="132" rx="18" ry="10" fill="#7C2D12"/>
+            <ellipse cx="188" cy="124" rx="16" ry="9" fill="#9A3412"/>
+            <ellipse cx="126" cy="118" rx="10" ry="6" fill="#3B2314"/>
+            <ellipse cx="166" cy="118" rx="11" ry="6" fill="#29170E"/>
+            <circle cx="96" cy="134" r="5" fill="#2D1B12"/>
+            <circle cx="204" cy="133" r="5" fill="#2D1B12"/>
+            <!-- Folha de louro e rodela de laranja ao lado -->
+            <path d="M126 126C134 114 148 114 154 122C146 128 134 130 126 126Z" fill="#4D7C0F"/>
+            <!-- Rodela de laranja decorativa -->
+            <circle cx="226" cy="198" r="24" fill="#F97316"/>
+            <circle cx="226" cy="198" r="19" fill="#FDBA74"/>
+            <circle cx="226" cy="198" r="16" fill="#FB923C"/>
+            <path d="M226 182V214M210 198H242M215 187L237 209M237 187L215 209" stroke="#FFEDD5" stroke-width="2"/>
+            <!-- Torresmo -->
+            <rect x="64" y="196" width="22" height="14" rx="5" transform="rotate(-12 64 196)" fill="#D97706"/>
+            <rect x="82" y="206" width="20" height="13" rx="5" transform="rotate(8 82 206)" fill="#B45309"/>
+          </svg>
+          <div class="bowl-badge">
+            <span>Hoje no cardápio</span>
+            <strong>Completa a partir de R$ 24,90</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Cardápio do dia</span>
+        <h2>Escolha a sua marmita de feijoada</h2>
+        <p>Todas acompanham arroz branco soltinho, couve refogada, farofa da casa, vinagrete e laranja.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar marmitas">
+        <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+        <button class="filter-btn" data-filter="tradicional" type="button">Tradicionais</button>
+        <button class="filter-btn" data-filter="especial" type="button">Especiais &amp; Combos</button>
+        <button class="filter-btn" data-filter="extra" type="button">Extras &amp; Bebidas</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Cards renderizados via JS para manter tudo sincronizado com a sacola -->
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSA RECEITA -->
+  <section id="sobre" class="section-pad surface-alt">
+    <div class="container story-grid">
+      <div class="story-box">
+        <span class="section-tag">Tradição &amp; Sabor</span>
+        <h2>24 horas de preparo para ficar leve e saborosa</h2>
+        <p>
+          Na <strong>Nadia's Feijoada</strong>, nossas carnes salgadas passam por três trocas de água fria antes de ir para o caldeirão com feijão preto novo, folha de louro, paio, costelinha defumada, lombo e calabresa.
+        </p>
+        <p>
+          O resultado é um caldo encorpado, sem excesso de gordura, perfeito para o almoço do dia a dia ou para reunir a família no fim de semana.
+        </p>
+        <div class="highlights">
+          <div class="highlight-item">
+            <strong>+8 anos</strong>
+            <span>de receita tradicional</span>
+          </div>
+          <div class="highlight-item">
+            <strong>0%</strong>
+            <span>conservantes artificiais</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Seg a Dom</strong>
+            <span>das 10h30 às 15h30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-card">
+        <h3>Como funciona o seu pedido</h3>
+        <ol class="how-steps">
+          <li>
+            <span class="step-badge">1</span>
+            <div>
+              <strong>Escolha o tamanho</strong>
+              <p>Temos marmitas P, M, G, versão Light, Vegetariana e Combos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">2</span>
+            <div>
+              <strong>Adicione à sacola</strong>
+              <p>Inclua torresmo extra, caipirinha sem álcool ou refrigerante gelado.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Receba quentinha</strong>
+              <p>Preparamos na hora e entregamos em embalagem térmica lacrada.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark" aria-hidden="true">🍲</span>
+          <span>Nadia's<span> Feijoada</span></span>
+        </a>
+        <p class="footer-copy">Rua Marechal Hermes da Fonceca, 856 • Atendimento Seg a Dom, 10h30 às 15h30</p>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 Nadia's Feijoada. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY & CART DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola de pedidos" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Sua Sacola</h2>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Fechar sacola">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems">
+      <!-- Itens renderizados via JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">R$ 0,00</span>
+      </div>
+      <div class="summary-line">
+        <span>Taxa de entrega</span>
+        <span id="cartDelivery">R$ 6,00</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <input type="text" id="clientName" placeholder="Seu nome" required />
+        <input type="email" id="clientEmail" placeholder="Seu e-mail" required />
+        <input type="text" id="clientAddress" placeholder="Endereço e número para entrega" required />
+        <select id="paymentMethod" required>
+          <option value="Pix">Pagamento via Pix</option>
+          <option value="Cartão na entrega">Cartão na entrega</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+        <button type="submit" class="btn btn-primary full" id="submitOrderBtn">Finalizar pedido</button>
+      </form>
+      <p class="order-feedback" id="orderFeedback" role="status"></p>
+      <div class="drawer-orders-status" id="drawerOrdersStatus" hidden></div>
+    </div>
+  </aside>
+
+  <!-- ABAS SEPARADAS: ENTRAR, CRIAR CONTA E MINHA CONTA -->
+  <div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+  <section
+    class="auth-modal"
+    id="loginModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginTitle"
+    hidden
+  >
+    <div class="auth-header">
+      <h2 id="loginTitle">Entrar</h2>
+      <button type="button" class="close-btn" data-close-auth aria-label="Fechar aba de entrar">✕</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label class="auth-field">
+        <span>E-mail</span>
+        <input type="email" id="loginEmail" placeholder="voce@email.com" required />
+      </label>
+      <label class="auth-field">
+        <span>Senha</span>
+        <input type="password" id="loginPassword" placeholder="Sua senha" minlength="4" required />
+      </label>
+      <button type="submit" class="btn btn-primary full">Entrar</button>
+    </form>
+    <p class="auth-feedback" id="loginFeedback" role="status"></p>
+  </section>
+
+  <section
+    class="auth-modal"
+    id="registerModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="registerTitle"
+    hidden
+  >
+    <div class="auth-header">
+      <h2 id="registerTitle">Criar conta</h2>
+      <button type="button" class="close-btn" data-close-auth aria-label="Fechar aba de criar conta">✕</button>
+    </div>
+
+    <form id="registerForm" class="auth-form">
+      <label class="auth-field">
+        <span>Nome completo</span>
+        <input type="text" id="regName" placeholder="Seu nome" required />
+      </label>
+      <label class="auth-field">
+        <span>E-mail</span>
+        <input type="email" id="regEmail" placeholder="voce@email.com" required />
+      </label>
+      <label class="auth-field">
+        <span>Endereço para entrega</span>
+        <input type="text" id="regAddress" placeholder="Rua, número e complemento" required />
+      </label>
+      <label class="auth-field">
+        <span>Senha</span>
+        <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" minlength="4" required />
+      </label>
+      <button type="submit" class="btn btn-primary full">Criar conta</button>
+    </form>
+    <p class="auth-feedback" id="registerFeedback" role="status"></p>
+  </section>
+
+  <section
+    class="auth-modal"
+    id="accountModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="accountTitle"
+    hidden
+  >
+    <div class="auth-header">
+      <h2 id="accountTitle">Minha Conta</h2>
+      <button type="button" class="close-btn" data-close-auth aria-label="Fechar minha conta">✕</button>
+    </div>
+
+    <div class="account-panel">
+      <div class="account-avatar" aria-hidden="true">👤</div>
+      <h3 id="accountName"></h3>
+      <p id="accountEmail" class="account-meta"></p>
+      <p id="accountAddress" class="account-meta"></p>
+      <p id="accountCreatedAt" class="account-meta"></p>
+
+      <div class="my-orders-box">
+        <h4>Meus Pedidos</h4>
+        <div id="myOrdersList" class="my-orders-list"></div>
+      </div>
+
+      <button type="button" class="btn btn-secondary full" id="logoutBtn">Sair da conta</button>
+    </div>
+    <p class="auth-feedback" id="accountFeedback" role="status"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

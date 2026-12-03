@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADM – Banco de Dados | Nadia's Feijoada</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">🍲</span>
+        <span>Nadia's<span> Feijoada</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Alternar entre modo claro e modo escuro"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="themeLabel">Modo escuro</span>
+        </button>
+
+        <button type="button" class="login-btn" id="adminLockBtn" hidden>
+          <span>🔒 Sair do ADM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- TELA DE SENHA DO ADM -->
+    <section class="admin-gate-wrap" id="adminGate">
+      <div class="admin-gate-card">
+        <div class="account-avatar" aria-hidden="true">🔐</div>
+        <span class="section-tag">Área Restrita</span>
+        <h1>Acesso do Administrador</h1>
+        <p class="admin-subtitle">
+          Digite a senha de ADM para visualizar o banco de dados de contas e pedidos.
+        </p>
+
+        <form id="adminLoginForm" class="auth-form">
+          <label class="auth-field">
+            <span>Senha de ADM</span>
+            <div class="pass-input-wrap">
+              <input
+                type="password"
+                id="adminPasswordInput"
+                placeholder="Digite a senha do ADM"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pass-btn"
+                id="togglePassBtn"
+                aria-label="Mostrar ou ocultar senha"
+              >
+                👁️
+              </button>
+            </div>
+          </label>
+          <button type="submit" class="btn btn-primary full">Desbloquear Banco de Dados</button>
+        </form>
+
+        <p class="auth-feedback" id="adminGateFeedback" role="status"></p>
+      </div>
+    </section>
+
+    <!-- PAINEL DO BANCO DE DADOS -->
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+      <div class="admin-top-bar">
+        <div>
+          <span class="section-tag">Painel Exclusivo ADM</span>
+          <h1>Banco de Dados</h1>
+          <div class="admin-badges">
+            <span class="db-source-badge" id="dbSourceBadge">Carregando...</span>
+            <span class="db-source-badge" id="dbCountBadge">0 contas</span>
+            <span class="db-source-badge" id="ordersCountBadge">0 pedidos</span>
+          </div>
+        </div>
+
+        <div class="admin-top-actions">
+          <button type="button" class="btn btn-secondary db-export-btn" id="refreshDbBtn">
+            ↻ Atualizar
+          </button>
+          <button type="button" class="btn btn-primary db-export-btn" id="exportCsvBtn">
+            Exportar CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- ABAS DO BANCO DE DADOS -->
+      <div class="admin-tabs" role="tablist" aria-label="Abas do banco de dados">
+        <button type="button" class="admin-tab active" data-admin-tab="accounts" role="tab" aria-selected="true">
+          👤 Contas Cadastradas
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="orders" role="tab" aria-selected="false">
+          🍲 Pedidos dos Clientes
+        </button>
+      </div>
+
+      <!-- ABA 1: CONTAS CADASTRADAS -->
+      <div id="accountsPanel">
+        <div class="db-toolbar">
+          <input
+            type="search"
+            id="dbSearch"
+            class="db-search"
+            placeholder="Buscar conta por nome, e-mail ou localização..."
+            aria-label="Buscar contas cadastradas"
+          />
+        </div>
+
+        <div class="db-table-wrap admin-table-wrap">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Senha</th>
+                <th>Localização</th>
+                <th>Dia de Criação</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody"></tbody>
+          </table>
+        </div>
+        <p class="db-empty" id="dbEmpty" hidden>Nenhuma conta cadastrada ainda.</p>
+      </div>
+
+      <!-- ABA 2: PEDIDOS DOS CLIENTES -->
+      <div id="ordersPanel" hidden>
+        <div class="db-toolbar">
+          <input
+            type="search"
+            id="orderSearch"
+            class="db-search"
+            placeholder="Buscar pedido por nome, e-mail ou item..."
+            aria-label="Buscar pedidos dos clientes"
+          />
+          <select id="orderStatusFilter" class="order-filter-select" aria-label="Filtrar por status">
+            <option value="all">Todos os status</option>
+            <option value="ativo">Em andamento</option>
+            <option value="cancelado">Cancelados</option>
+          </select>
+        </div>
+
+        <div class="db-table-wrap admin-table-wrap">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente (Nome &amp; E-mail)</th>
+                <th>O que pediu</th>
+                <th>Entrega &amp; Pagamento</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+        <p class="db-empty" id="ordersEmpty" hidden>Nenhum pedido realizado ainda.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
