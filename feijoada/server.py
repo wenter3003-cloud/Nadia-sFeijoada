@@ -6,7 +6,7 @@ import sqlite3
 from urllib.parse import parse_qs, urlparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "feijoada.db")
+DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "feijoada.db"))
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Went3r17@")
 
 
@@ -307,8 +307,9 @@ class FeijoadaHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     init_db()
-    port = 8000
-    print(f"Servidor Nadia's Feijoada rodando em http://localhost:{port}")
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Servidor Nadia's Feijoada rodando na porta {port}")
     print(f"Banco SQLite em: {DB_PATH}")
-    ThreadingHTTPServer(("127.0.0.1", port), FeijoadaHandler).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", port), FeijoadaHandler).serve_forever()   
